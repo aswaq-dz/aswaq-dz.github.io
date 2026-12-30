@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aswaq-dz.github.io/sitemap.xml
