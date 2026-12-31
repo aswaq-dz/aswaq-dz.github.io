@@ -18,8 +18,18 @@
 <body>
 <header class="site-header">
 <div class="wrap header-in">
-<a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">◉</span> أسواق الجزائر</a>
-<nav class="main-nav" aria-label="التنقل الرئيسي"><a href="../index.html">الرئيسية</a><a href="../cars.html">أسواق السيارات</a><a href="../livestock.html">أسواق المواشي</a><a href="../general.html">الأسواق العامة</a><a href="../by-day.html">حسب اليوم</a><a href="../guides/index.html">الأدلة</a><a href="../tools/today-tomorrow.html">سوق اليوم وغدًا</a></nav>
+<div class="header-top">
+<a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>أسواق الجزائر</a>
+<div class="header-icons">
+<a class="icon-btn" href="../index.html#market-search" aria-label="البحث في الأسواق"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></a>
+<a class="icon-btn" href="../tools/today-tomorrow.html" aria-label="سوق اليوم وغدًا"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></a>
+<button class="icon-btn nav-toggle" type="button" aria-label="فتح أو إغلاق القائمة" aria-expanded="true" aria-controls="main-nav-wrap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+<div class="nav-wrap" id="main-nav-wrap">
+<nav class="main-nav pill-nav" aria-label="التنقل الرئيسي"><a data-nav="home" href="../index.html">الرئيسية</a><a data-nav="cars" href="../cars.html">أسواق السيارات</a><a data-nav="livestock" href="../livestock.html">أسواق المواشي</a><a data-nav="general" href="../general.html">الأسواق العامة</a></nav>
+<nav class="sub-nav" aria-label="روابط إضافية"><a data-nav="by-day" href="../by-day.html">حسب اليوم</a><a data-nav="guides" href="../guides/index.html">الأدلة</a><a data-nav="tool" href="../tools/today-tomorrow.html">سوق اليوم وغدًا</a></nav>
+</div>
 </div>
 </header>
 <main class="wrap">

@@ -30,7 +30,7 @@ if (typeof document !== "undefined") {
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced || !("IntersectionObserver" in window)) return;
     var candidates = Array.prototype.slice.call(document.querySelectorAll(
-      "main section, main .card, main .lead, main .hero, main .toc, main details, main table, main .filters, main form"
+      "main section, main .card, main .lead, main .hero, main .toc, main details, main table, main .filters, main .tip-banner, main form"
     ));
     // Keep only innermost blocks so nested elements don't animate twice.
     var targets = candidates.filter(function (el) {
@@ -60,6 +60,47 @@ if (typeof document !== "undefined") {
     });
   })();
 
+  // Header: nav toggle, active-page state, search shortcut.
+  // .js-nav is added only by JS, so without JS the nav stays visible.
+  (function initHeader() {
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+    document.documentElement.classList.add("js-nav");
+    header.classList.add("nav-open");
+    var toggle = header.querySelector(".nav-toggle");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var open = header.classList.toggle("nav-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    var path = window.location.pathname;
+    var key = null;
+    if (/\/(index\.html)?$/.test(path)) key = "home";
+    else if (/cars\.html$/.test(path)) key = "cars";
+    else if (/livestock\.html$/.test(path)) key = "livestock";
+    else if (/general\.html$/.test(path)) key = "general";
+    else if (/by-day\.html$/.test(path)) key = "by-day";
+    else if (/\/guides\//.test(path)) key = "guides";
+    else if (/\/tools\//.test(path)) key = "tool";
+    else if (/\/markets\//.test(path)) {
+      if (document.querySelector(".chip-cars")) key = "cars";
+      else if (document.querySelector(".chip-livestock")) key = "livestock";
+      else if (document.querySelector(".chip-general")) key = "general";
+    }
+    if (key) {
+      var link = header.querySelector('[data-nav="' + key + '"]');
+      if (link) { link.classList.add("active"); link.setAttribute("aria-current", "page"); }
+    }
+    var searchLink = header.querySelector('a[href="#market-search"]');
+    var searchInput = document.getElementById("f-q");
+    if (searchLink && searchInput) {
+      searchLink.addEventListener("click", function () {
+        window.setTimeout(function () { searchInput.focus({ preventScroll: true }); }, 350);
+      });
+    }
+  })();
+
   document.addEventListener("DOMContentLoaded", function () {
     var grid = document.getElementById("market-grid");
     if (grid) {
@@ -75,9 +116,12 @@ if (typeof document !== "undefined") {
                   wilaya: wilaya ? wilaya.value : "", day: day ? day.value : "" };
         var visible = filterMarkets(cards, f);
         cards.forEach(function (c) { c.el.style.display = visible.indexOf(c) !== -1 ? "" : "none"; });
-        if (count) count.textContent = visible.length
-          ? "يظهر الآن " + visible.length + " سوقًا موثقًا مطابقًا لاختيارك."
-          : "لا سوق موثقًا مطابقًا لاختيارك بعد. جرّب يومًا أو ولاية أخرى، أو أخبرنا بسوق منطقتك من صفحة الاتصال.";
+        if (count) {
+          var msg = visible.length
+            ? "يظهر الآن " + visible.length + " سوقًا موثقًا مطابقًا لاختيارك."
+            : "لا سوق موثقًا مطابقًا لاختيارك بعد. جرّب يومًا أو ولاية أخرى، أو أخبرنا بسوق منطقتك من صفحة الاتصال.";
+          count.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span>' + msg + "</span>";
+        }
       }
       [q, type, wilaya, day].forEach(function (el) {
         if (el) { el.addEventListener("input", apply); el.addEventListener("change", apply); }
