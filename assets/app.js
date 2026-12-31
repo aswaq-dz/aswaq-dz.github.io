@@ -23,6 +23,43 @@ if (typeof module !== "undefined" && module.exports) {
 }
 
 if (typeof document !== "undefined") {
+  // Scroll reveal (progressive enhancement): the hidden initial state is only
+  // applied after JS adds .js-reveal to <html>, so no-JS visitors see everything.
+  // Runs immediately (script is deferred, DOM above it is parsed) to avoid a flash.
+  (function initReveal() {
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !("IntersectionObserver" in window)) return;
+    var candidates = Array.prototype.slice.call(document.querySelectorAll(
+      "main section, main .card, main .lead, main .hero, main .toc, main details, main table, main .filters, main form"
+    ));
+    // Keep only innermost blocks so nested elements don't animate twice.
+    var targets = candidates.filter(function (el) {
+      return !candidates.some(function (other) { return other !== el && el.contains(other); });
+    });
+    if (!targets.length) return;
+    document.documentElement.classList.add("js-reveal");
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        observer.unobserve(el); // once revealed, stays revealed (filters included)
+        el.classList.add("is-visible");
+        // After the reveal, drop the reveal classes so hover transitions stay snappy.
+        window.setTimeout(function () {
+          el.classList.remove("reveal", "is-visible");
+          el.style.transitionDelay = "";
+        }, 800);
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    targets.forEach(function (el, i) {
+      el.classList.add("reveal");
+      // Gentle stagger for siblings entering together, capped so nothing lags.
+      var siblings = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : i;
+      el.style.transitionDelay = Math.min(siblings, 5) * 60 + "ms";
+      observer.observe(el);
+    });
+  })();
+
   document.addEventListener("DOMContentLoaded", function () {
     var grid = document.getElementById("market-grid");
     if (grid) {
